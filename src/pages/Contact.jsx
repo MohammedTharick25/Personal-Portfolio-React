@@ -15,14 +15,31 @@ function Contact() {
 
     if (!formRef.current) return;
 
+    setStatus(null);
+
+    const {
+      VITE_EMAILJS_SERVICE_ID,
+      VITE_EMAILJS_TEMPLATE_ID,
+      VITE_EMAILJS_PUBLIC_KEY,
+    } = import.meta.env;
+
+    if (
+      !VITE_EMAILJS_SERVICE_ID ||
+      !VITE_EMAILJS_TEMPLATE_ID ||
+      !VITE_EMAILJS_PUBLIC_KEY
+    ) {
+      setStatus("configuration-error");
+      return;
+    }
+
     try {
       setLoading(true);
 
       await emailjs.sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        VITE_EMAILJS_SERVICE_ID,
+        VITE_EMAILJS_TEMPLATE_ID,
         formRef.current,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        VITE_EMAILJS_PUBLIC_KEY,
       );
 
       setStatus("success");
@@ -154,56 +171,97 @@ function Contact() {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="glass p-8 md:p-10 rounded-[2.5rem] border border-black/5 dark:border-white/10 shadow-2xl"
+            className="glass p-6 md:p-8 rounded-[2.5rem] border border-black/5 dark:border-white/10 shadow-2xl"
           >
             <form
               ref={formRef}
               onSubmit={sendEmail}
-              className="space-y-6"
-              noValidate
+              className="grid grid-cols-1 lg:grid-cols-2 gap-x-4 gap-y-4"
             >
+              <div className="lg:col-span-2">
+                <h2 className="text-2xl font-bold">Send a message</h2>
+                <p className="mt-2 text-sm text-gray-400">
+                  Share a few details and I’ll get back to you soon.
+                </p>
+              </div>
+
               {/* Name */}
               <div>
-                <label className="block text-xs uppercase tracking-widest text-gray-500 ml-2 mb-2">
+                <label
+                  htmlFor="contact-name"
+                  className="block text-xs uppercase tracking-widest text-gray-500 ml-2 mb-1.5"
+                >
                   Full Name
                 </label>
 
                 <input
+                  id="contact-name"
                   type="text"
                   name="user_name"
                   required
+                  autoComplete="name"
                   placeholder="John Doe"
-                  className="w-full rounded-2xl p-4 bg-white/5 border border-white/10 focus:border-brand focus:outline-none transition"
+                  className="w-full rounded-xl p-3.5 bg-white/5 border border-white/10 focus:border-brand focus:outline-none transition"
                 />
               </div>
 
               {/* Email */}
               <div>
-                <label className="block text-xs uppercase tracking-widest text-gray-500 ml-2 mb-2">
+                <label
+                  htmlFor="contact-email"
+                  className="block text-xs uppercase tracking-widest text-gray-500 ml-2 mb-1.5"
+                >
                   Email Address
                 </label>
 
                 <input
+                  id="contact-email"
                   type="email"
                   name="user_email"
                   required
+                  autoComplete="email"
                   placeholder="john@example.com"
-                  className="w-full rounded-2xl p-4 bg-white/5 border border-white/10 focus:border-brand focus:outline-none transition"
+                  className="w-full rounded-xl p-3.5 bg-white/5 border border-white/10 focus:border-brand focus:outline-none transition"
+                />
+              </div>
+
+              {/* Subject */}
+              <div className="lg:col-span-2">
+                <label
+                  htmlFor="contact-subject"
+                  className="block text-xs uppercase tracking-widest text-gray-500 ml-2 mb-1.5"
+                >
+                  Subject
+                </label>
+
+                <input
+                  id="contact-subject"
+                  type="text"
+                  name="subject"
+                  required
+                  maxLength="120"
+                  placeholder="Project enquiry"
+                  className="w-full rounded-xl p-3.5 bg-white/5 border border-white/10 focus:border-brand focus:outline-none transition"
                 />
               </div>
 
               {/* Message */}
-              <div>
-                <label className="block text-xs uppercase tracking-widest text-gray-500 ml-2 mb-2">
+              <div className="lg:col-span-2">
+                <label
+                  htmlFor="contact-message"
+                  className="block text-xs uppercase tracking-widest text-gray-500 ml-2 mb-1.5"
+                >
                   Your Message
                 </label>
 
                 <textarea
+                  id="contact-message"
                   name="message"
                   rows="4"
                   required
+                  maxLength="5000"
                   placeholder="How can I help you?"
-                  className="w-full rounded-2xl p-4 bg-white/5 border border-white/10 focus:border-brand focus:outline-none transition resize-none"
+                  className="w-full rounded-xl p-3.5 bg-white/5 border border-white/10 focus:border-brand focus:outline-none transition resize-none"
                 />
               </div>
 
@@ -213,7 +271,7 @@ function Contact() {
                 disabled={loading}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
-                className="w-full bg-brand py-5 rounded-2xl font-bold text-white flex items-center justify-center gap-3 transition hover:shadow-[0_0_30px_rgba(205,95,248,0.35)] disabled:opacity-70"
+                className="lg:col-span-2 w-full bg-brand py-4 rounded-xl font-bold text-white flex items-center justify-center gap-3 transition hover:shadow-[0_0_30px_rgba(205,95,248,0.35)] disabled:opacity-70"
               >
                 {loading ? "Sending..." : "Send Message"}
 
@@ -225,7 +283,9 @@ function Contact() {
                 <motion.p
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="text-green-500 text-center font-semibold"
+                  role="status"
+                  aria-live="polite"
+                  className="lg:col-span-2 text-green-500 text-center font-semibold"
                 >
                   ✓ Message sent successfully!
                 </motion.p>
@@ -235,9 +295,28 @@ function Contact() {
                 <motion.p
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="text-red-500 text-center font-semibold"
+                  role="alert"
+                  className="lg:col-span-2 text-red-500 text-center font-semibold"
                 >
                   ✗ Something went wrong. Please try again.
+                </motion.p>
+              )}
+
+              {status === "configuration-error" && (
+                <motion.p
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  role="alert"
+                  className="lg:col-span-2 text-red-500 text-center font-semibold"
+                >
+                  Email is not configured yet. Please contact me directly at{" "}
+                  <a
+                    href="mailto:mdtharick25@gmail.com"
+                    className="underline underline-offset-4"
+                  >
+                    mdtharick25@gmail.com
+                  </a>
+                  .
                 </motion.p>
               )}
             </form>

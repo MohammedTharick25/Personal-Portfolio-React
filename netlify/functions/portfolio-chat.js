@@ -55,7 +55,7 @@ export const handler = async (event) => {
     console.error("GROQ_API_KEY is not configured for the portfolio chat.");
     return jsonResponse(503, {
       error:
-        "The AI assistant is not configured. Add GROQ_API_KEY to the project’s root .env file, then restart Netlify Dev.",
+        "The AI assistant is not configured. Add GROQ_API_KEY to your hosting provider’s function environment variables and redeploy. For local development, add it to the root .env file and restart Netlify Dev.",
       code: "missing_api_key",
     });
   }
@@ -154,12 +154,12 @@ export const handler = async (event) => {
       statusCode = 503;
       code = "invalid_api_key";
       error =
-        "Groq rejected GROQ_API_KEY. Verify or create an API key in GroqCloud, update the root .env file, then restart Netlify Dev.";
+        "Groq rejected GROQ_API_KEY. Verify or create an API key in GroqCloud, update the function environment variable in your hosting provider, then redeploy.";
     } else if (groqResponse.status === 403 && modelIssue) {
       statusCode = 503;
       code = "invalid_model";
       error =
-        "Your Groq account cannot access this model. Set GROQ_MODEL to an active model available to your account, then restart Netlify Dev.";
+        "Your Groq account cannot access this model. Set GROQ_MODEL to an active model available to your account in your hosting provider’s function environment variables, then redeploy.";
     } else if (groqResponse.status === 403) {
       statusCode = 503;
       code = "groq_access_denied";
@@ -177,7 +177,7 @@ export const handler = async (event) => {
       statusCode = 503;
       code = "invalid_model";
       error =
-        "The configured Groq model is unavailable. Set GROQ_MODEL to an active model in your Groq console, then restart Netlify Dev.";
+        "The configured Groq model is unavailable. Set GROQ_MODEL to an active model in your Groq console and hosting provider’s function environment variables, then redeploy.";
     } else if (groqResponse.status >= 500) {
       statusCode = 502;
       code = "groq_unavailable";
