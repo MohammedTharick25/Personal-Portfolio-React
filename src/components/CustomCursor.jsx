@@ -75,7 +75,7 @@ const CustomCursor = () => {
           z-[9999]
           hidden
           md:block
-          shadow-[0_0_12px_rgba(205,95,248,0.8)]
+          shadow-[0_0_12px_rgba(224,165,90,0.8)]
         "
         animate={{
           x: mousePos.x - 5,

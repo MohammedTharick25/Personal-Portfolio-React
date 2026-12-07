@@ -27,7 +27,7 @@ const WelcomeScreen = ({ onFinished }) => {
         flex
         items-center
         justify-center
-        bg-[#0b0215]
+        bg-[#120c08]
         overflow-hidden
       "
     >

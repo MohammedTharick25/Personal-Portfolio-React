@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 const PageTransition = () => {
   return (
     <motion.div
-      className="fixed inset-0 z-[9990] bg-[#0b0215] flex items-center justify-center"
+      className="fixed inset-0 z-[9990] bg-[#120c08] flex items-center justify-center"
       // Start covering the screen
       initial={{ y: "0%" }}
       // Move up to reveal the page

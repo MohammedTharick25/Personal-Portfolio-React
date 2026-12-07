@@ -89,7 +89,7 @@ const Footer = () => {
                 text-gray-400
                 hover:text-brand
                 hover:border-brand/40
-                hover:shadow-[0_0_20px_rgba(205,95,248,0.4)]
+                hover:shadow-[0_0_20px_rgba(224,165,90,0.4)]
                 transition
               "
             >

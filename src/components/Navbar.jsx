@@ -57,7 +57,7 @@ const Navbar = () => {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
-      className="fixed top-0 inset-x-0 z-[10000] backdrop-blur-xl bg-black/40 border-b border-white/10"
+      className="fixed top-0 inset-x-0 z-[10000] backdrop-blur-xl bg-ink/70 border-b border-white/10"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-8 py-4 flex items-center justify-between">
         {/* ================= LOGO ================= */}
@@ -79,7 +79,7 @@ const Navbar = () => {
               <li key={link.path} className="relative">
                 <Link
                   to={link.path}
-                  className={`text-xs uppercase tracking-widest font-semibold transition ${
+                  className={`text-sm font-medium transition ${
                     isActive ? "text-brand" : "text-gray-400 hover:text-white"
                   }`}
                 >
@@ -107,7 +107,7 @@ const Navbar = () => {
             to="/contact"
             className="px-5 py-2 rounded-full bg-brand/90 text-white text-sm font-bold shadow-lg shadow-brand/30 hover:shadow-brand/60 transition"
           >
-            Hire Me
+            Hire me
           </Link>
         </motion.div>
 
@@ -128,7 +128,7 @@ const Navbar = () => {
             initial="closed"
             animate="open"
             exit="closed"
-            className="fixed inset-0 h-screen w-full bg-[#0b0215] flex flex-col items-center justify-center z-[10000] md:hidden"
+            className="fixed inset-0 h-screen w-full bg-[#120c08] flex flex-col items-center justify-center z-[10000] md:hidden"
           >
             {/* Background Glow */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-brand/20 blur-[120px] rounded-full pointer-events-none" />
@@ -159,7 +159,7 @@ const Navbar = () => {
                   to="/contact"
                   className="px-8 py-3 rounded-full bg-brand text-white text-lg font-bold shadow-xl shadow-brand/20"
                 >
-                  Hire Me
+                  Hire me
                 </Link>
               </motion.li>
             </ul>
@@ -206,7 +206,7 @@ const Navbar = () => {
                             text-gray-400
                             hover:text-brand
                             hover:border-brand/40
-                            hover:shadow-[0_0_20px_rgba(205,95,248,0.4)]
+                            hover:shadow-[0_0_20px_rgba(224,165,90,0.4)]
                             transition
                           "
                 >

@@ -30,7 +30,7 @@ function App() {
         {isLoading ? (
           <WelcomeScreen key="loader" onFinished={() => setIsLoading(false)} />
         ) : (
-          <div className="bg-[#0f021a] min-h-screen relative overflow-hidden">
+          <div className="bg-[#17100b] min-h-screen relative overflow-hidden">
             <CustomCursor />
             <Navbar />
             <ChatAssistant />

@@ -1,279 +1,346 @@
-import React, { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
-import { Plane, BookOpen, Heart, Utensils } from "lucide-react";
+import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  Plane,
+  BookOpen,
+  Heart,
+  Utensils,
+  ArrowRight,
+  Briefcase,
+  GraduationCap,
+  Award,
+  BadgeCheck,
+  Languages,
+} from "lucide-react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import ParticlesBackground from "../components/ParticlesBackground";
+import { BentoCard, Chip, Marquee } from "../components/ui";
 
-/* ================= SKILLS ================= */
+/* ================= CONTENT (edit here) ================= */
 
-const row1 = [
-  { name: "JavaScript", icon: "/skills-imgs/Javascript.svg" },
-  { name: "React.js", icon: "/skills-imgs/React.svg" },
-  { name: "HTML 5", icon: "/skills-imgs/html.png" },
-  { name: "CSS 3", icon: "/skills-imgs/css-3.png" },
-  { name: "Tailwind", icon: "/skills-imgs/Tailwind.svg" },
-  { name: "C++", icon: "/skills-imgs/C++.svg" },
+const SKILLS = [
+  {
+    group: "Frontend",
+    span: "lg:col-span-4",
+    items: [
+      "React.js",
+      "Redux",
+      "Zustand",
+      "TanStack Query",
+      "Context API",
+      "Tailwind CSS",
+      "HTML5",
+      "CSS3",
+      "Responsive design",
+    ],
+  },
+  {
+    group: "Languages",
+    span: "lg:col-span-2",
+    items: ["JavaScript", "Python"],
+  },
+  {
+    group: "Backend",
+    span: "lg:col-span-3",
+    items: [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "JWT authentication",
+      "Middleware",
+    ],
+  },
+  {
+    group: "Database",
+    span: "lg:col-span-3",
+    items: ["MongoDB", "Mongoose", "MySQL"],
+  },
+  {
+    group: "Tools and platforms",
+    span: "lg:col-span-6",
+    items: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Postman",
+      "Vercel",
+      "Render",
+      "Agile/Scrum",
+    ],
+  },
 ];
 
-const row2 = [
-  { name: "Node.js", icon: "/skills-imgs/Node.svg" },
-  { name: "MongoDB", icon: "/skills-imgs/Mongo.svg" },
-  { name: "Postgres", icon: "/skills-imgs/SQL.svg" },
-  { name: "Python", icon: "/skills-imgs/Python.svg" },
-  { name: "Java", icon: "/skills-imgs/Java.svg" },
-  { name: "Git", icon: "/skills-imgs/Git.svg" },
+const RIBBON = [
+  "JavaScript",
+  "React.js",
+  "Node.js",
+  "MongoDB",
+  "Tailwind CSS",
+  "Redux",
+  "Zustand",
+  "TanStack Query",
+  "Express.js",
+  "Mongoose",
+  "JWT authentication",
+  "Python",
+  "MySQL",
+  "Git",
+  "Postman",
 ];
 
-const row3 = [
-  { name: "Postman", icon: "/skills-imgs/Postman.svg" },
-  { name: "OpenCV", icon: "/skills-imgs/opencv.svg" },
-  { name: "VS Code", icon: "/skills-imgs/vscode.svg" },
-  { name: "GitHub", icon: "/skills-imgs/github.png" },
-  { name: "Chrome", icon: "/skills-imgs/Google-Chrome.svg" },
+const LANGUAGES = [
+  { name: "Tamil", level: "Native", dots: 5 },
+  { name: "English", level: "Professional", dots: 4 },
+  { name: "Hindi", level: "Conversational", dots: 3 },
 ];
 
-/* ================= MARQUEE ================= */
+const OUTSIDE = [
+  { icon: Plane, text: "Exploring new places" },
+  { icon: BookOpen, text: "Reading tech blogs" },
+  { icon: Heart, text: "Community volunteering" },
+  { icon: Utensils, text: "Cooking and trying new food" },
+];
 
-const MarqueeRow = ({ items, direction = "left", speed = 25 }) => {
-  return (
-    <div className="overflow-hidden py-4 select-none relative">
-      <motion.div
-        animate={{
-          x: direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"],
-        }}
-        transition={{
-          ease: "linear",
-          duration: speed,
-          repeat: Infinity,
-        }}
-        className="flex gap-6 min-w-full"
-      >
-        {[...items, ...items].map((item, i) => (
-          <motion.div
-            key={i}
-            whileHover={{
-              y: -6,
-              scale: 1.05,
-            }}
-            className="
-              glass
-              flex items-center gap-4
-              px-8 py-4
-              rounded-2xl
-              border border-white/10
-              hover:border-brand/60
-              hover:bg-white/5
-              transition-all
-              group
-              shrink-0
-              shadow-lg
-            "
-          >
-            <img
-              src={item.icon}
-              alt={item.name}
-              className={`
-                w-8 h-8 object-contain
-                transition-all
-                group-hover:scale-110
-                ${item.name === "GitHub" ? "bg-white rounded-full p-0.5" : ""}
-              `}
-            />
-
-            <span className="text-gray-400 font-medium group-hover:text-white">
-              {item.name}
-            </span>
-          </motion.div>
-        ))}
-      </motion.div>
-    </div>
-  );
-};
+const ease = [0.22, 1, 0.36, 1];
 
 /* ================= ABOUT ================= */
 
 const About = () => {
+  const reduce = useReducedMotion();
+
   return (
-    <>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        className="pt-28 pb-24 px-6 md:px-12 max-w-7xl mx-auto relative overflow-hidden"
-      >
-        {/* Particles Background */}
-        <ParticlesBackground />
+    <div className="relative isolate overflow-hidden px-6 pb-24 pt-32 md:px-10">
+      <div className="light-shafts -z-10" />
 
-        {/* Ambient Background Orbs */}
-        <motion.div
-          className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-purple-500/20 rounded-full blur-3xl"
-          animate={{ x: [0, 80, 0], y: [0, 40, 0] }}
-          transition={{ duration: 20, repeat: Infinity }}
-        />
+      {/* ================= INTRO ================= */}
+      <section className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+        <div>
+          <h1 className="text-5xl font-extrabold tracking-tight md:text-7xl">
+            About me
+          </h1>
 
-        <motion.div
-          className="absolute top-1/3 -right-40 w-[400px] h-[400px] bg-indigo-500/20 rounded-full blur-3xl"
-          animate={{ x: [0, -60, 0], y: [0, -40, 0] }}
-          transition={{ duration: 25, repeat: Infinity }}
-        />
+          <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-gray-300">
+            <p>
+              I am Mohammed Tharick, a full stack developer from Kalpakkam,
+              near Chennai. I studied Artificial Intelligence at university,
+              then spent April to November 2026 as a Full Stack Developer
+              Intern at TECH JOSE, building MERN applications for clients.
+            </p>
+            <p>
+              I like work that people actually use: REST APIs, secure
+              authentication and responsive interfaces that hold up as an
+              application grows. I am also interested in generative AI
+              integration, open source and technical writing.
+            </p>
+          </div>
 
-        {/* ================= INTRO ================= */}
+          <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            {OUTSIDE.map((item) => {
+              const Icon = item.icon;
+              return (
+                <li
+                  key={item.text}
+                  className="flex items-center gap-3 text-gray-300"
+                >
+                  <Icon size={18} className="text-brand" aria-hidden="true" />
+                  {item.text}
+                </li>
+              );
+            })}
+          </ul>
 
-        <section className="flex flex-col md:flex-row items-center gap-16 mb-32 relative z-10">
-          {/* TEXT CARD */}
-          <motion.div
-            initial={{ opacity: 0, x: -80 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9 }}
-            className="flex-1"
-          >
-            <h1 className="text-5xl font-bold mb-10">
-              Know Who <span className="text-brand">I'M</span>
-            </h1>
-
-            <motion.div
-              whileHover={{ scale: 1.01 }}
-              className="
-              glass
-              p-10
-              rounded-3xl
-              space-y-5
-              text-gray-300
-              leading-relaxed
-              text-lg
-              shadow-[0_30px_80px_rgba(0,0,0,0.4)]
-            "
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link
+              to="/projects"
+              className="rounded-full bg-brand px-7 py-3.5 font-semibold transition hover:bg-brand-light"
             >
-              <p>
-                Hi, I’m{" "}
-                <span className="text-brand italic font-semibold">
-                  Mohammed Tharick
-                </span>{" "}
-                from
-                <span className="text-brand"> Kalpakkam, India</span>.
-              </p>
+              View projects
+            </Link>
+            <a
+              href="/Tharick_Resume.pdf"
+              download="Mohammed-Tharick-Resume.pdf"
+              className="border-b border-white/30 pb-0.5 font-medium text-white transition hover:border-brand hover:text-brand"
+            >
+              Download résumé
+            </a>
+          </div>
+        </div>
 
-              <p>
-                An aspiring{" "}
-                <span className="text-white font-medium">
-                  Full-Stack Developer
-                </span>{" "}
-                focused on building scalable, real-world systems.
-              </p>
+        {/* Portrait */}
+        <div className="relative mx-auto w-full max-w-sm pb-4">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 aspect-[3/4] translate-x-4 translate-y-4 rounded-t-[999px] rounded-b-3xl border border-brand/40"
+          />
+          <motion.div
+            initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
+            animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+            transition={{ duration: reduce ? 0 : 1, ease }}
+            className="relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-3xl bg-[#2a1d13]"
+          >
+            <picture>
+              <source srcSet="/tharick-portrait.webp" type="image/webp" />
+              <img
+                src="/tharick-portrait.jpg"
+                alt="Mohammed Tharick in a pinstripe suit, resting an arm on a stair railing"
+                width="900"
+                height="1350"
+                decoding="async"
+                className="h-full w-full object-cover object-[50%_40%]"
+              />
+            </picture>
+          </motion.div>
+        </div>
+      </section>
 
-              <p>
-                Experienced with <span className="text-brand">MERN</span> and
-                modern tooling, delivering performant, maintainable products.
-              </p>
+      {/* ================= BACKGROUND (bento) ================= */}
+      <section className="mx-auto mt-28 max-w-6xl md:mt-36">
+        <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
+          Background
+        </h2>
+        <p className="mt-3 max-w-xl text-lg text-gray-300">
+          Where I studied, where I worked and what I bring to a team.
+        </p>
 
-              <p className="pt-6 text-white font-semibold underline decoration-brand underline-offset-8">
-                Outside of coding:
-              </p>
+        <div className="mt-10 grid gap-4 lg:grid-cols-6">
+          {/* Experience */}
+          <BentoCard className="lg:col-span-4">
+            <div className="flex items-center gap-3 text-brand">
+              <Briefcase size={20} aria-hidden="true" />
+              <span className="font-medium">Experience</span>
+            </div>
+            <h3 className="mt-5 text-4xl font-extrabold tracking-tight md:text-5xl">
+              TECH JOSE
+            </h3>
+            <p className="mt-2 text-xl text-gray-200">
+              Full Stack Developer Intern
+            </p>
+            <p className="mt-1 text-gray-400">Remote / Chennai</p>
 
-              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                {[
-                  { icon: <Plane size={20} />, text: "Exploring new places" },
-                  { icon: <BookOpen size={20} />, text: "Reading tech blogs" },
-                  { icon: <Heart size={20} />, text: "Community volunteering" },
-                  {
-                    icon: <Utensils size={20} />,
-                    text: "Experimenting with food",
-                  },
-                ].map((item, i) => (
-                  <motion.li
+            <div className="mt-8">
+              <div className="flex justify-between text-sm text-gray-400">
+                <span>Apr 2026</span>
+                <span>Nov 2026</span>
+              </div>
+              <div className="mt-2 grid grid-cols-6 gap-1.5" aria-hidden="true">
+                {Array.from({ length: 6 }, (_, i) => (
+                  <span
                     key={i}
-                    whileHover={{ x: 6 }}
-                    className="flex items-center gap-3 text-sm"
-                  >
-                    <span className="text-brand">{item.icon}</span>
-                    {item.text}
-                  </motion.li>
+                    className="h-2 rounded-full bg-gradient-to-r from-brand-deep to-brand"
+                  />
+                ))}
+              </div>
+              <p className="mt-3 text-sm text-gray-300">
+                Completed. Built and deployed 2+ MERN SaaS applications.
+              </p>
+            </div>
+          </BentoCard>
+
+          {/* Education */}
+          <BentoCard className="lg:col-span-2">
+            <div className="flex items-center gap-3 text-brand">
+              <GraduationCap size={20} aria-hidden="true" />
+              <span className="font-medium">Education</span>
+            </div>
+            <h3 className="mt-5 text-3xl font-extrabold tracking-tight">
+              B.Sc. in Artificial Intelligence
+            </h3>
+            <p className="mt-3 text-gray-300">
+              Dhanalakshmi Srinivasan Arts and Science College
+            </p>
+            <p className="mt-1 text-gray-400">2022 – 2025</p>
+          </BentoCard>
+
+          {/* Certifications */}
+          <BentoCard className="lg:col-span-3">
+            <div className="flex items-center gap-3 text-brand">
+              <Award size={20} aria-hidden="true" />
+              <span className="font-medium">Certifications</span>
+            </div>
+            <ul className="mt-5 space-y-4">
+              {[
+                "MongoDB Certified Developer",
+                "freeCodeCamp Front End Development Libraries",
+              ].map((c) => (
+                <li key={c} className="flex items-start gap-3 text-lg text-white">
+                  <BadgeCheck
+                    size={22}
+                    className="mt-0.5 shrink-0 text-brand"
+                    aria-hidden="true"
+                  />
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </BentoCard>
+
+          {/* Languages */}
+          <BentoCard className="lg:col-span-3">
+            <div className="flex items-center gap-3 text-brand">
+              <Languages size={20} aria-hidden="true" />
+              <span className="font-medium">Languages</span>
+            </div>
+            <ul className="mt-5 space-y-4">
+              {LANGUAGES.map((l) => (
+                <li key={l.name} className="flex items-center justify-between gap-4">
+                  <span className="text-lg text-white">
+                    {l.name}{" "}
+                    <span className="text-gray-400">{l.level}</span>
+                  </span>
+                  <span className="flex gap-1.5" aria-hidden="true">
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <span
+                        key={i}
+                        className={`h-2 w-2 rounded-full ${i < l.dots ? "bg-brand" : "bg-white/15"}`}
+                      />
+                    ))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </BentoCard>
+        </div>
+      </section>
+
+      {/* ================= SKILLS ================= */}
+      <section className="mx-auto mt-24 max-w-6xl md:mt-32">
+        <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
+          Skills
+        </h2>
+        <p className="mt-3 max-w-xl text-lg text-gray-300">
+          The stack I use day to day, from the interface to the database.
+        </p>
+
+        <div className="mt-10">
+          <Marquee items={RIBBON} />
+        </div>
+
+        <div className="mt-10 grid gap-4 lg:grid-cols-6">
+          {SKILLS.map((g) => (
+            <BentoCard key={g.group} className={g.span}>
+              <h3 className="text-lg font-semibold text-brand">{g.group}</h3>
+              <ul className="mt-5 flex flex-wrap gap-2.5">
+                {g.items.map((name) => (
+                  <li key={name}>
+                    <Chip name={name} />
+                  </li>
                 ))}
               </ul>
-
-              <blockquote className="pt-6 text-brand-light font-mono">
-                “Keep building. Keep learning. Keep growing.”
-              </blockquote>
-
-              <footer className="text-gray-500">— Mohammed Tharick</footer>
-            </motion.div>
-          </motion.div>
-
-          {/* PROFILE IMAGE */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="flex-1 flex justify-center"
-          >
-            <motion.div
-              whileHover={{ rotateY: 8, rotateX: -8 }}
-              transition={{ type: "spring", stiffness: 120 }}
-              className="relative perspective-1000"
-            >
-              {/* Glow */}
-              <div className="absolute -inset-6 bg-brand/30 blur-3xl rounded-full" />
-
-              {/* Frame */}
-              <div className="relative rounded-3xl p-1 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 shadow-2xl">
-                <div className="rounded-3xl bg-black/40 backdrop-blur-xl p-2">
-                  <motion.img
-                    src="/about-img.png"
-                    alt="Portrait of Mohammed Tharick"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full max-w-md rounded-2xl object-cover"
-                    whileHover={{ scale: 1.05 }}
-                  />
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        </section>
-
-        {/* ================= SKILLS ================= */}
-
-        <section className="relative py-20 z-10">
-          {/* Divider */}
-          <div className="flex items-center gap-6 mb-16">
-            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-brand" />
-            <h2 className="text-4xl font-bold whitespace-nowrap">
-              Professional <span className="text-brand">Skillset</span>
-            </h2>
-            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-brand" />
-          </div>
-
-          {/* Edge Fade */}
-          <div className="relative">
-            <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#0f021a] to-transparent z-10" />
-
-            <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#0f021a] to-transparent z-10" />
-
-            {/* Rows */}
-            <div className="space-y-6">
-              <MarqueeRow items={row1} direction="left" speed={28} />
-              <MarqueeRow items={row2} direction="right" speed={32} />
-              <MarqueeRow items={row3} direction="left" speed={26} />
-            </div>
-          </div>
-        </section>
-
-        <div className="mt-32 text-center px-6 relative z-10">
-          <p className="text-gray-500 mb-4 tracking-widest uppercase text-xs">
-            Want to see what I've built?
-          </p>
-          <Link
-            to="/projects"
-            className="inline-flex items-center gap-2 text-brand text-3xl font-bold hover:gap-6 transition-all duration-300 group"
-          >
-            View My Projects
-            <ArrowRight className="group-hover:translate-x-2 transition-transform" />
-          </Link>
+            </BentoCard>
+          ))}
         </div>
-      </motion.div>
-    </>
+      </section>
+
+      {/* ================= CTA ================= */}
+      <section className="mx-auto mt-24 max-w-6xl border-t border-white/10 pt-12 md:mt-32">
+        <p className="text-gray-300">Want to see what I have built?</p>
+        <Link
+          to="/projects"
+          className="mt-2 inline-flex items-center gap-2 text-3xl font-bold text-brand transition hover:text-brand-light"
+        >
+          View my projects <ArrowRight aria-hidden="true" />
+        </Link>
+      </section>
+    </div>
   );
 };
 

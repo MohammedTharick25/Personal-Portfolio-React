@@ -1,9 +1,25 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/hanken-grotesk";
 
 @theme {
-  /* Brand color stays constant */
-  --color-brand: #cd5ff8;
-  --color-brand-light: #e0aaff;
+  /* Palette pulled from the portrait: espresso suit, plaster wall, bronze tie stripe */
+  --color-ink: #17100b;
+  --color-brand: #e0a55a;
+  --color-brand-light: #f0c88c;
+  --color-brand-deep: #b97a34;
+
+  /* Warm the neutral scale so text sits naturally on the espresso background */
+  --color-white: #f6ecdb;
+  --color-gray-100: #eadfcb;
+  --color-gray-200: #dccfb7;
+  --color-gray-300: #cdbea4;
+  --color-gray-400: #b8a68d;
+  --color-gray-500: #968571;
+  --color-gray-600: #766756;
+
+  --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
 
   /* Functional Variables - These change based on the class */
   --color-main-bg: var(--bg-primary);
@@ -15,12 +31,12 @@
 
 /* --- DARK MODE VARIABLES (Default) --- */
 :root {
-  --bg-primary: #0f021a;
-  --text-primary: #ffffff;
-  --text-secondary: #9ca3af; /* gray-400 */
+  --bg-primary: #17100b;
+  --text-primary: #f6ecdb;
+  --text-secondary: #b8a68d;
   --glass-surface: rgba(255, 255, 255, 0.03);
   --glass-outline: rgba(255, 255, 255, 0.1);
-  --aura-color-1: rgba(205, 95, 248, 0.2);
+  --aura-color-1: rgba(224,165,90, 0.2);
   --aura-color-2: rgba(147, 51, 234, 0.1);
 }
 
@@ -39,7 +55,7 @@ html.light {
   --glass-outline: rgba(0, 0, 0, 0.08);
 
   /* Aura (Very Subtle) */
-  --aura-color-1: rgba(205, 95, 248, 0.08);
+  --aura-color-1: rgba(224,165,90, 0.08);
   --aura-color-2: rgba(147, 51, 234, 0.04);
 }
 
@@ -47,7 +63,8 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   margin: 0;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 html {
@@ -118,4 +135,127 @@ html.light textarea:focus {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Headings use the display face */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+/* Dark ink text on bronze buttons keeps contrast above 7:1 */
+.bg-brand,
+.bg-brand\/90 {
+  color: var(--color-ink);
+}
+
+/* Window-light shafts, echoing the shadows falling across the wall in the portrait */
+.light-shafts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 78% 28%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 80% 70% at 78% 28%, #000 0%, transparent 72%);
+}
+
+.light-shafts::before {
+  content: "";
+  position: absolute;
+  top: -25%;
+  right: -15%;
+  width: 150%;
+  height: 150%;
+  filter: blur(1.5px);
+  background: linear-gradient(
+    115deg,
+    transparent 0 36%,
+    rgba(224, 165, 90, 0.11) 36% 50%,
+    transparent 50% 58%,
+    rgba(224, 165, 90, 0.07) 58% 68%,
+    transparent 68%
+  );
+}
+
+/* Cursor-following highlight for bento cards */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.015)
+  );
+  transition: border-color 0.3s ease;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(224, 165, 90, 0.18),
+    transparent 45%
+  );
+}
+.spotlight-card:hover {
+  border-color: rgba(224, 165, 90, 0.45);
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Skills ribbon */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.75rem;
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-50% - 0.375rem));
+  }
+}
+
+/* Faint dot grid for hero depth */
+.dot-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(246, 236, 219, 0.14) 1px, transparent 1.2px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000, transparent 75%);
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: pulse-ring 2s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot::after { animation: none; }
 }
