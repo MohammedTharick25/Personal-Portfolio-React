@@ -9,6 +9,25 @@ import { createPortal } from "react-dom";
 const projects = [
   {
     id: 1,
+    title: "DevProof",
+    category: "Full Stack",
+    shortDesc: "GitHub-powered developer intelligence and repository quality analyzer.",
+    longDesc:
+      "A GitHub-powered developer intelligence platform that analyzes public repositories across documentation, organization, engineering practices, maintenance, and metadata to generate transparent, evidence-backed quality reports. Features interactive score simulation, portfolio aggregation charts, print-ready PDF exports, and shareable cloud-persisted report links.",
+    img: "/project-imgs/DevProof.png",
+    tags: [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express",
+      "GitHub API",
+      "Cloudinary",
+    ],
+    git: "https://github.com/MohammedTharick25/DevProof",
+    demo: "https://devproof-mkxa.onrender.com/",
+  },
+  {
+    id: 2,
     title: "Estatera (Real Estate Platform)",
     category: "Full Stack",
     featured: true,
@@ -16,7 +35,7 @@ const projects = [
       "A full-stack real estate web application for browsing, listing, and managing properties.",
     longDesc:
       "Estatera is a full-stack MERN application for browsing, searching and managing property listings for sale or rent. It supports 100+ simulated listings with image uploads, JWT-based session management and property CRUD. Its search and filtering cut property discovery time by 40%.",
-    img: "/project-imgs/estatera-home-pic.png",
+    img: "/project-imgs/estatera.png",
     tags: [
       "React",
       "Tailwind CSS",
@@ -29,7 +48,7 @@ const projects = [
     demo: "https://estatera.onrender.com/",
   },
   {
-    id: 2,
+    id: 3,
     title: "TaloSync (Job Portal)",
     category: "Full Stack",
     featured: true,
@@ -49,7 +68,7 @@ const projects = [
     demo: "https://talosync.onrender.com/",
   },
   {
-    id: 3,
+    id: 4,
     title: "Facial Expression Recognition",
     category: "AI/ML",
     shortDesc: "A CNN-based emotion classifier using Python and OpenCV.",
@@ -61,7 +80,7 @@ const projects = [
     demo: "#",
   },
   {
-    id: 4,
+    id: 5,
     title: "Solo Leveling System",
     category: "Full Stack",
     shortDesc: "Gamified productivity app inspired by the famous Manhwa.",
@@ -80,7 +99,7 @@ const projects = [
     demo: "https://solo-leveling-system-frontend.onrender.com/",
   },
   {
-    id: 5,
+    id: 6,
     title: "Weather App",
     category: "Frontend",
     shortDesc: "Real-time weather tracking with a sleek glassmorphism UI.",
@@ -92,7 +111,7 @@ const projects = [
     demo: "https://weather-app-cloudapi.netlify.app/",
   },
   {
-    id: 6,
+    id: 7,
     title: "Personal Portfolio",
     category: "Frontend",
     shortDesc: "A responsive portfolio website showcasing projects and skills.",
@@ -104,7 +123,7 @@ const projects = [
     demo: "https://mt-personal-portfolio.netlify.app/",
   },
   {
-    id: 7,
+    id: 8,
     title: "Todo App",
     category: "Full Stack",
     shortDesc:
